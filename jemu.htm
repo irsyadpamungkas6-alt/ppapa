@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBD</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+    user-select:none;
+    pointer-events:none;
+}
+#profileBtn{
+    pointer-events:auto;
+}
+body{
+    pointer-events:none;
+}
+
+#profileBtn,
+#popup,
+#popup *{
+    pointer-events:auto;
+}
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:url('syg.jpg') center center/cover no-repeat;
+    position:relative;
+    color:#d6c24a;
+}
+
+/* overlay */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    z-index:0;
+}
+
+.container{
+    text-align:center;
+    color:#ffffff;
+    z-index:2;
+    padding:20px;
+}
+
+h1{
+    font-size:1.5rem;
+    margin-bottom:25px;
+    color:#ffffff;
+    text-shadow:
+        0 0 8px #d8b4fe,
+        0 0 15px #c084fc,
+        0 0 25px #a855f7;
+    animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.box{
+    width:120px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.box span{
+    display:block;
+    font-size:2rem;
+    font-weight:bold;
+    color:#ffffff;
+    text-shadow:
+        0 0 8px #d8b4fe,
+        0 0 15px #c084fc,
+        0 0 25px #a855f7;
+    animation:pop .3s ease;
+}
+@keyframes pop{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+@keyframes popin{
+  from{transform:scale(0.7);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.box p{
+    margin-top:5px;
+    font-size:1rem;
+    color:#ffffff;
+    text-shadow:0 0 8px rgba(192,132,252,0.8);
+}
+
+/* balon */
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    font-size:55px;
+    z-index:1;
+    animation:fly linear infinite;
+}
+
+.balloon:nth-child(2){left:5%;animation-duration:9s;}
+.balloon:nth-child(3){left:20%;animation-duration:12s;}
+.balloon:nth-child(4){left:40%;animation-duration:8s;}
+.balloon:nth-child(5){left:60%;animation-duration:11s;}
+.balloon:nth-child(6){left:80%;animation-duration:10s;}
+.balloon:nth-child(7){left:95%;animation-duration:13s;}
+
+@keyframes fly{
+    from{transform:translateY(0);}
+    to{transform:translateY(-130vh);}
+}
+#profileBtn{
+    animation:floatPhoto 2.5s ease-in-out infinite;
+}
+
+@keyframes floatPhoto{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+.bio-photo{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    margin:0 auto 15px;
+    border:3px solid rgba(255,255,255,0.8);
+    box-shadow:
+        0 0 15px rgba(255,255,255,0.5),
+        0 0 25px rgba(192,132,252,0.5);
+}
+
+.cloud{
+    position:absolute;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(5px);
+    border-radius:50px;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:inherit;
+    border-radius:50%;
+}
+
+.cloud1{
+    width:70px;
+    height:25px;
+    top:15px;
+    left:15px;
+}
+
+.cloud1::before{
+    width:30px;
+    height:30px;
+    left:10px;
+    top:-15px;
+}
+
+.cloud1::after{
+    width:35px;
+    height:35px;
+    right:10px;
+    top:-18px;
+}
+
+.cloud2{
+    width:60px;
+    height:22px;
+    top:20px;
+    right:20px;
+}
+
+.cloud2::before{
+    width:25px;
+    height:25px;
+    left:8px;
+    top:-12px;
+}
+
+.cloud2::after{
+    width:30px;
+    height:30px;
+    right:8px;
+    top:-15px;
+}
+.top-chat{
+    position:fixed;
+    top:15px;
+    right:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    z-index:9997;
+    pointer-events:none;
+}
+
+.chat-bubble{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    color:white;
+    padding:10px 15px;
+    border-radius:20px;
+    font-size:14px;
+    border:1px solid rgba(255,255,255,0.2);
+    text-shadow:0 0 8px #c084fc;
+    animation:floatChat 3s ease-in-out infinite;
+}
+
+.chat-bubble{
+    position:relative;
+}
+
+.chat-bubble{
+    position:relative;
+}
+
+.chat-bubble::before{
+    content:"🌷";
+    position:absolute;
+    top:-10px;
+    left:-10px;
+    font-size:18px;
+}
+
+.chat-bubble::after{
+    content:"🌷";
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    font-size:18px;
+}
+
+.chat-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid rgba(255,255,255,0.8);
+    box-shadow:
+        0 0 10px #fff,
+        0 0 20px #c084fc;
+    animation:floatChat 3s ease-in-out infinite;
+}
+
+@keyframes floatChat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="top-chat">
+    <div class="chat-bubble">SEMANGAT NUNGGUNYA KAA ❤️</div>
+    <img src="YYY.jpg" class="chat-avatar">
+</div>
+
+<div class="container">
+    <h1>🎂ULTAH DEKK FAHIRA 🎂</h1>
+
+    <div class="countdown">
+        <div class="box">
+            <span id="days">0</span>
+            <p>Hari</p>
+        </div>
+
+        <div class="box">
+            <span id="hours">0</span>
+            <p>Jam</p>
+        </div>
+
+        <div class="box">
+            <span id="minutes">0</span>
+            <p>Menit</p>
+        </div>
+
+        <div class="box">
+            <span id="seconds">0</span>
+            <p>Detik</p>
+        </div>
+    </div>
+</div>
+<img src="Y.jpg" id="profileBtn" style="
+position:fixed;
+left:15px;
+bottom:15px;
+width:60px;
+height:60px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid white;
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+z-index:9998;
+object-fit:cover;
+">
+<div id="popup" style="
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+">
+
+  <div class="popup-content" style="
+position:relative;
+overflow:hidden;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:20px;
+width:320px;
+color:white;
+text-align:center;
+border:1px solid rgba(255,255,255,0.2);
+animation:popin .25s ease;
+">
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+
+<img src="yy.jpg" class="bio-photo">
+
+    <p>Nama: Fahira Putri</p>
+    <p>Tanggal lahir: 13 Agustus 2012</p>
+    <p>Tinggi badan: 152 cm</p>
+
+    <button onclick="document.getElementById('popup').style.display='none'"
+    style="margin-top:15px;padding:8px 15px;border:none;border-radius:10px;">
+    tutup
+    </button>
+
+  </div>
+  </div>
+
+
+
+<script>
+const targetDate = new Date("2026-08-13T00:00:00").getTime();
+
+function animateSlot(id, value){
+    const el = document.getElementById(id);
+
+    let count = 0;
+
+    const spin = setInterval(() => {
+        el.textContent = Math.floor(Math.random() * 10);
+        el.style.transform = "translateY(-6px) scale(1.1)";
+
+        setTimeout(() => {
+            el.style.transform = "translateY(0) scale(1)";
+        }, 40);
+
+        count++;
+
+        if(count >= 12){
+            clearInterval(spin);
+            el.textContent = value;
+            el.style.transform = "scale(1.3)";
+
+            setTimeout(() => {
+                el.style.transform = "scale(1)";
+            }, 150);
+        }
+    }, 35);
+}
+
+function updateCountdown(){
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if(distance < 0){
+        document.querySelector(".container").innerHTML =
+        "<h1>🎉 DONE 🎉</h1>";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    animateSlot("days", days);
+    animateSlot("hours", hours);
+    animateSlot("minutes", minutes);
+    animateSlot("seconds", seconds);
+}
+document.getElementById("profileBtn").onclick = function(){
+    document.getElementById("popup").style.display = "flex";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
